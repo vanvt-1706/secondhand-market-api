@@ -8,6 +8,8 @@ import {
   CURRENCY,
   PRICE_LIMIT,
 } from './common/constants/injection-tokens.constant';
+import { GracefulShutdownService } from './common/graceful-shutdown.service';
+import { HealthModule } from './health/health.module';
 import { SeedModule } from './seed/seed.module';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
@@ -34,10 +36,12 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       serviceId: 'secondhand-market-api',
     }),
     SeedModule,
+    HealthModule,
   ],
   controllers: [AppController],
   providers: [
     AppService,
+    GracefulShutdownService,
     { provide: CURRENCY, useValue: 'VND' },
     {
       provide: PRICE_LIMIT,
