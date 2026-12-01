@@ -1,6 +1,10 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
+import {
+  CURRENCY,
+  PRICE_LIMIT,
+} from './common/constants/injection-tokens.constant';
 
 describe('AppController', () => {
   let appController: AppController;
@@ -10,8 +14,8 @@ describe('AppController', () => {
       controllers: [AppController],
       providers: [
         AppService,
-        { provide: 'CURRENCY', useValue: 'VND' },
-        { provide: 'PRICE_LIMIT', useValue: 5000 },
+        { provide: CURRENCY, useValue: 'VND' },
+        { provide: PRICE_LIMIT, useValue: 5000 },
       ],
     }).compile();
 

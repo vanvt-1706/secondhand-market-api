@@ -4,6 +4,10 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { createObserveModule } from '@nestjs/observe';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
+import {
+  CURRENCY,
+  PRICE_LIMIT,
+} from './common/constants/injection-tokens.constant';
 import { SeedModule } from './seed/seed.module';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
@@ -34,9 +38,9 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
   controllers: [AppController],
   providers: [
     AppService,
-    { provide: 'CURRENCY', useValue: 'VND' },
+    { provide: CURRENCY, useValue: 'VND' },
     {
-      provide: 'PRICE_LIMIT',
+      provide: PRICE_LIMIT,
       inject: [ConfigService],
       useFactory: (config: ConfigService): number => {
         const raw = config.get<string>('MAX_PRICE');
