@@ -8,14 +8,9 @@ import {
   PrimaryGeneratedColumn,
   type Relation,
 } from 'typeorm';
+import { PostStatus } from '../common/enums/post-status.enum';
 import { Category } from './category.entity';
 import { User } from './user.entity';
-
-export enum PostStatus {
-  AVAILABLE = 'available',
-  RESERVED = 'reserved',
-  SOLD = 'sold',
-}
 
 @Entity('posts')
 @Check('"price" >= 0')

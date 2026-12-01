@@ -9,15 +9,9 @@ import {
   type Relation,
   UpdateDateColumn,
 } from 'typeorm';
+import { OrderStatus } from '../common/enums/order-status.enum';
 import { Post } from './post.entity';
 import { User } from './user.entity';
-
-export enum OrderStatus {
-  PENDING = 'pending',
-  CONFIRMED = 'confirmed',
-  COMPLETED = 'completed',
-  CANCELLED = 'cancelled',
-}
 
 @Entity('orders')
 @Check('"amount" >= 0')

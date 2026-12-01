@@ -6,14 +6,8 @@ import {
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
+import { DEFAULT_CATEGORIES } from '../common/constants/default-categories.constant';
 import { Category } from '../entities/category.entity';
-
-const DEFAULT_CATEGORIES: Pick<Category, 'name' | 'slug'>[] = [
-  { name: 'Xe co', slug: 'xe-co' },
-  { name: 'Do dien tu', slug: 'do-dien-tu' },
-  { name: 'Noi that', slug: 'noi-that' },
-  { name: 'Sach', slug: 'sach' },
-];
 
 @Injectable()
 export class SeedService implements OnModuleInit, OnModuleDestroy {
